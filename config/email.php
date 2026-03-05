@@ -23,8 +23,10 @@ class EmailService {
 
             $this->mail->Host = 'smtp.gmail.com'; // Replace with your SMTP server
             $this->mail->SMTPAuth = true;
-            $this->mail->Username = 'anzed333@gmail.com'; // Replace with your email
-            $this->mail->Password = 'YOUR_APP_PASSWORD_HERE'; // Replace with your Gmail app password
+            // load SMTP credentials from environment variables to avoid hard‑coding
+            // e.g. set SMTP_USER and SMTP_PASS in your environment or a .env file
+            $this->mail->Username = getenv('SMTP_USER') ?: 'your-email@example.com';
+            $this->mail->Password = getenv('SMTP_PASS') ?: 'your-app-password'; // placeholder, **do not commit real password**
             $this->mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
             $this->mail->Port = 587;
         } catch (Exception $e) {
@@ -35,7 +37,7 @@ class EmailService {
     public function sendVerificationEmail($email, $username, $token) {
         try {
             // Recipients
-            $this->mail->setFrom('anzed333@gmail.com', 'Secure Auth System'); // Replace with your email
+            $this->mail->setFrom('yourgmailkayakonggichangeparasecure@gmail.com', 'Secure Auth System'); // Replace with your email
             $this->mail->addAddress($email, $username);
             $this->mail->clearReplyTos();
 
